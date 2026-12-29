@@ -164,6 +164,26 @@ function opmaak(tekst){
 }
 const sectieLabels = p => p.secties.map(s => `<span class="${s}">${SECTIES[s]}</span>`).join(' en ');
 
+ const TEKENING = {
+  Copilot: '<path d="M90 35h140a12 12 0 0 1 12 12v58a12 12 0 0 1-12 12H150l-28 24v-24H90a12 12 0 0 1-12-12V47a12 12 0 0 1 12-12z"/><path fill="#fff" d="M160 48q4 24 28 28q-24 4-28 28q-4-24-28-28q24-4 28-28z"/>',
+  Teams: '<circle cx="115" cy="60" r="20"/><path d="M75 130a40 40 0 0 1 80 0z"/><circle cx="205" cy="60" r="20"/><path d="M165 130a40 40 0 0 1 80 0z"/>',
+  SharePoint: '<rect x="80" y="30" width="160" height="105" rx="8"/><path d="M80 58h160M172 76h50M172 95h50M172 114h30"/><rect x="96" y="74" width="60" height="44"/>',
+  OneDrive: '<path d="M110 120a28 28 0 0 1 2-56a45 45 0 0 1 84-8a33 33 0 0 1 14 64z"/>',
+  Outlook: '<rect x="90" y="38" width="140" height="90" rx="8"/><path d="M92 46l68 48l68-48"/>',
+  Word: '<path d="M115 25h65l30 30v82h-95zM180 25v30h30M133 78h58M133 97h58M133 116h36"/>',
+  Excel: '<rect x="85" y="32" width="150" height="100" rx="6"/><path d="M85 57h150M85 82h150M85 107h150M135 32v100M185 32v100"/><rect x="135" y="57" width="50" height="25" fill="#fff"/>',
+  PowerPoint: '<rect x="80" y="25" width="160" height="92" rx="8"/><path d="M160 117v24M130 141h60M125 98V78M160 98V48M195 98V64"/>',
+  OneNote: '<rect x="105" y="25" width="110" height="112" rx="8"/><path d="M130 25v112M148 55h48M148 76h48M148 97h30"/>',
+  Forms: '<path fill="none" d="M88 42l10 10l18-20M88 82l10 10l18-20M88 122l10 10l18-20M140 44h92M140 84h92M140 124h60"/>',
+  Planner: '<rect x="80" y="30" width="45" height="100" rx="6"/><rect x="137" y="30" width="45" height="65" rx="6"/><rect x="194" y="30" width="45" height="85" rx="6"/>',
+  Loop: '<circle cx="135" cy="80" r="42"/><circle cx="185" cy="80" r="42"/>',
+  'Power Automate': '<path fill="none" d="M115 80h45M205 45h-45v70h45"/><rect x="70" y="60" width="45" height="40" rx="6"/><rect x="205" y="25" width="45" height="40" rx="6"/><rect x="205" y="95" width="45" height="40" rx="6"/>'
+};
+const LAMP = '<circle cx="160" cy="65" r="36"/><path d="M145 114h30M149 130h22"/>';
+function beeld(p){
+  if(p.afbeelding) return `<img class="beeld" src="${esc(p.afbeelding)}" alt="${esc(p.alt || '')}">`;
+  return `<svg class="beeld" viewBox="0 0 320 160" aria-hidden="true" fill="#ffffff33" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">${TEKENING[p.producten[0]] || LAMP}</svg>`;
+} 
 function zoek(sectie, f){
   const woorden = norm(f.get('q') || '').split(/\s+/).filter(Boolean);
   return posts.filter(p => {
