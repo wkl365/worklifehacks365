@@ -225,7 +225,7 @@ function toonLijst(sectie, f){
     document.querySelectorAll('[data-product]').forEach(b => b.setAttribute('aria-pressed', b.dataset.product === f.get('product')));
     const r = zoek(sectie, f);
     $('#aantal').textContent = r.length === 1 ? '1 tip' : `${r.length} tips`;
-    $('#resultaten').innerHTML = r.map(p => `<div class="item" data-p="${esc(p.producten[0])}">
+    $('#resultaten').innerHTML = r.map(p => `<div class="item" data-p="${esc(p.producten[0])}">${beeld(p)}
       <time class="meta" datetime="${p.datum}">${datumNL(p.datum)}</time>
       <div><h2><a href="#/blog/${maakSlug(p.titel)}">${esc(p.titel)}</a></h2><p>${esc(p.samenvatting)}</p>
       <div class="meta">${sectieLabels(p)}, ${p.producten.map(esc).join(', ')}</div></div></div>`).join('')
@@ -251,7 +251,7 @@ function toonBlog(slug){
   const p = posts.find(x => maakSlug(x.titel) === slug);
   if(!p) return nietGevonden();
   document.title = `${p.titel} | ${SITE.naam}`;
-  $('#inhoud').innerHTML = `<article><h1>${esc(p.titel)}</h1>
+  $('#inhoud').innerHTML = `<article>${beeld(p)}<h1>${esc(p.titel)}</h1>
     <div class="meta"><time datetime="${p.datum}">${datumNL(p.datum)}</time>, voor ${sectieLabels(p)}</div>
     <div class="tekst">${opmaak(p.tekst)}</div>
     <p class="meta">Producten: ${p.producten.map(x => `<a href="#/?product=${encodeURIComponent(x)}">${esc(x)}</a>`).join(', ')}<br>
